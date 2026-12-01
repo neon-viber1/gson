@@ -56,7 +56,8 @@ public class PriorityQueueTypeAdapterFactoryTest {
   @Test
   public void testSerializeDoesNotModifyQueue() {
     PriorityQueue<Integer> queue = reporterQueue();
-    gson.toJson(queue);
+    String json = gson.toJson(queue);
+    assertThat(json).isEqualTo("[1,2,3,4,5,9]");
 
     assertThat(queue).hasSize(6);
     List<Integer> polled = new ArrayList<>();
