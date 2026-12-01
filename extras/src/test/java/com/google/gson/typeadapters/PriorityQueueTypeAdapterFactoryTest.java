@@ -89,6 +89,7 @@ public class PriorityQueueTypeAdapterFactoryTest {
         .isEqualTo("null");
 
     Holder holder = new Holder();
+    assertThat(holder.queue).isNull();
     assertThat(GSON.toJson(holder)).isEqualTo("{}");
 
     Gson serializeNulls =
